@@ -1,0 +1,40 @@
+name: Redact
+options:
+  bundleIdPrefix: dev.portfolio
+  deploymentTarget:
+    macOS: "14.0"
+packages:
+  RedactKit:
+    path: RedactKit
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Redact:
+    type: application
+    platform: macOS
+    sources: [Redact]
+    dependencies:
+      - package: RedactKit
+    info:
+      path: Redact/Info.plist
+      properties:
+        CFBundleDisplayName: Redact
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.portfolio.doze
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_HARDENED_RUNTIME: YES
+schemes:
+  Redact:
+    build:
+      targets:
+        Redact: all
+    test:
+      targets:
+        - package: RedactKit/RedactKitTests
